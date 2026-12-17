@@ -122,7 +122,6 @@
   </main>
   <section id="editor" aria-labelledby="salutation" hidden>
     <div class="paper" aria-hidden="true"></div>
-    <div id="mirror" class="script" aria-hidden="true"></div>
     <div class="sheet">
       <header>
         <button id="back" aria-label="Voltar à identificação"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
@@ -132,7 +131,6 @@
       <h2 id="salutation" tabindex="-1">Para o meu eu do futuro,</h2>
       <div class="writing">
         <textarea id="letter" class="script" aria-label="Sua mensagem" autocapitalize="sentences" spellcheck="false" autocomplete="off" maxlength="2000" aria-describedby="room"></textarea>
-        <output id="room" for="letter" aria-live="polite" hidden></output>
         <div class="pen" aria-hidden="true">
           <svg viewBox="966 645 326 166">
             <clipPath id="nib"><path d="M968 804 Q1015 775 1024 756 L1087 733 L1087 727 L1115 714 Q1116 702 1132 704 L1250 650 Q1266 642 1281 672 Q1299 709 1275 721 L1158 769 Q1148 783 1138 775 L1107 786 L1102 779 Q1079 788 1050 808 Q1021 798 968 807Z"/></clipPath>
@@ -141,6 +139,7 @@
         </div>
       </div>
       <footer>
+        <output id="room" for="letter" aria-live="polite" hidden></output>
         <label class="consent">
           <input id="consent" type="checkbox" required autocomplete="off">
           <span>Autorizo a UniAnchieta a guardar esta mensagem e a enviá-la para mim na minha colação de grau.</span>
@@ -149,6 +148,7 @@
         <button id="switch-ra" type="button">Não é você? Trocar RA</button>
       </footer>
     </div>
+    <div id="mirror" class="script" aria-hidden="true"></div>
   </section>
   <section id="done" aria-labelledby="sealed" hidden>
     <h2 id="sealed" tabindex="-1">Mensagem selada!</h2>

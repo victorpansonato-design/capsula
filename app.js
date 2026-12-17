@@ -300,8 +300,7 @@ async function closeLetter(sealing, switchStudent = false) {
 $('#back').onclick = () => closeLetter(false);
 $('#switch-ra').onclick = () => closeLetter(false, true);
 
-// 2.000 caracteres cabem em uma página A4 impressa na caligrafia da carta.
-// O aviso só aparece no fim, para não pressionar quem escreve pouco.
+// O aviso só aparece perto do limite, sem ocupar a última linha da carta.
 const room = $('#room');
 const LIMIT = letter.maxLength;
 const nf = new Intl.NumberFormat('pt-BR');
@@ -309,12 +308,26 @@ function updateRoom() {
   const left = LIMIT - letter.value.length;
   room.hidden = left > LIMIT * .15;
   room.classList.toggle('full', left <= 0);
-  room.textContent = left <= 0 ? 'Página completa'
+  room.textContent = left <= 0 ? 'Limite de ' + nf.format(LIMIT) + ' caracteres'
     : left === 1 ? 'Resta 1 caractere'
     : 'Restam ' + nf.format(left) + ' caracteres';
 }
+// O maxlength nativo cortaria o final do texto colado sem avisar.
+letter.addEventListener('paste', event => {
+  const text = event.clipboardData?.getData('text/plain');
+  if (!text) return;
+  const selected = letter.selectionEnd - letter.selectionStart;
+  const excess = letter.value.length - selected + text.replace(/\r\n?/g,'\n').length - LIMIT;
+  if (excess <= 0) return;
+  event.preventDefault();
+  room.hidden = false;
+  room.classList.add('full');
+  room.textContent = 'Para colar, reduza ' + nf.format(excess) + (excess === 1 ? ' caractere.' : ' caracteres.');
+  revealCaret = true;
+  track();
+});
 function updateFinish() {
-  finish.disabled = !consent.checked || !letter.value.trim();
+  finish.disabled = !consent.checked || !letter.value.trim() || letter.value.length > LIMIT;
   updateRoom();
 }
 function resetLetter() {

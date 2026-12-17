@@ -291,10 +291,9 @@ textarea { resize:none; outline:none; caret-color:var(--ink); overflow:auto; ove
 }
 .pen svg { width:100%; display:block; transform:translate(-1%,-96%); transform-origin:1% 96% }
 #room {
-  position:absolute;
-  right:-4px;
-  bottom:-6px;
-  z-index:1;
+  display:block;
+  width:fit-content;
+  margin-left:auto;
   padding:3px 9px;
   border-radius:99px;
   background:#fff6e8e6;
@@ -410,4 +409,27 @@ footer { flex:none; color:#173363 }
   * { transition:none !important }
   .primary::before { animation:none }
   .pen { display:none }
+}
+@media print {
+  @page { size:A4; margin:18mm }
+  :root { background:white }
+  body.busy { max-width:none; overflow:visible; background:white }
+  body.busy #home, #editor :is(.paper,#back,.writing,footer) { display:none }
+  #editor {
+    position:static;
+    width:auto;
+    height:auto;
+    overflow:visible;
+  }
+  #editor :is(#salutation,#written-on,#mirror) { -webkit-text-stroke:0 }
+  #editor .sheet { position:static; height:auto; padding:0; overflow:visible }
+  #editor header { position:relative; inset:auto; height:auto; margin:0 0 3mm }
+  #editor header .seal { display:block; width:14mm; print-color-adjust:exact }
+  #editor #salutation { font-size:22pt; margin:0 0 5mm }
+  #editor #mirror {
+    position:static;
+    visibility:visible;
+    padding:0;
+    font:400 14pt/1.4 Ink,cursive;
+  }
 }
