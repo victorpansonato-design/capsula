@@ -42,7 +42,8 @@ try {
   first = !sessionStorage.getItem('intro');
   sessionStorage.setItem('intro','1');
 } catch { /* O navegador pode bloquear armazenamento. */ }
-if (first && !motion.matches) {
+const previewIntro = new URLSearchParams(location.search).has('vinheta') && !motion.matches;
+if (first && !motion.matches && !previewIntro) {
   $('.capsule').animate([
     {opacity:0, transform:'translate(-12%,16%) scale(.73) rotate(24deg)'},
     {opacity:1, offset:.62, transform:'translate(0,-1%) scale(1.02) rotate(-1deg)'},
@@ -54,7 +55,8 @@ if (first && !motion.matches) {
     [{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],
     {duration:490, delay:i*95, easing:ease, fill:'backwards'}));
 }
-drift();
+if (previewIntro) playIntro();
+else drift();
 
 // No Safari, o teclado pode cobrir parte do layout sem alterar o tamanho do documento.
 // Medimos o formulário sem a translação animada para evitar oscilações durante o foco.
@@ -161,18 +163,7 @@ function buildJourney() {
   idle?.pause();
   shadowIdle?.pause();
   const duration = motion.matches ? 100 : 1300;
-  const startTime = document.timeline.currentTime;
-  function move(el,frames) {
-    // Evita que o navegador interpole de volta ao estilo original nos intervalos.
-    if (frames[0].offset > 0) frames.unshift({...frames[0],offset:0});
-    if (frames.at(-1).offset < 1) frames.push({...frames.at(-1),offset:1});
-    const animation = el.animate(frames,{duration,fill:'both'});
-    animation.startTime = startTime;
-    journey.push(animation);
-  }
-  function fade(el,from,to,a,b) {
-    move(el,[{offset:a,opacity:from},{offset:b,opacity:to}]);
-  }
+  const {move,fade} = timeline(duration,journey);
   if (motion.matches) {
     fade(editor,0,1,0,1);
     return;
@@ -272,10 +263,19 @@ async function closeLetter(sealing, switchStudent = false) {
   letter.blur();
   editor.inert = true;
   if (switchStudent) form.reset();
-  // Inverte os próprios efeitos no ponto atual, com a mesma duração e curva.
-  for (const animation of journey) animation.reverse();
   if (sealing) {
     for (const el of [form,$('.invitation')]) el.style.visibility = 'hidden';
+    // O envio tem sua própria coreografia. Só a seta e a troca de RA voltam no tempo.
+    journey.forEach(a => a.cancel());
+    journey = [];
+    idle?.cancel();
+    shadowIdle?.cancel();
+    home.classList.add('graduated');
+    done.hidden = false;
+    done.inert = true;
+    sealLetter();
+  } else {
+    for (const animation of journey) animation.reverse();
   }
   await Promise.all(journey.map(a => a.finished));
   editor.hidden = true;
@@ -285,9 +285,8 @@ async function closeLetter(sealing, switchStudent = false) {
   document.body.classList.remove('busy');
   if (sealing) {
     state = 'done';
-    done.hidden = false;
+    done.inert = false;
     $('#sealed').focus({preventScroll:true});
-    if (!motion.matches) done.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:440,easing:ease});
   } else {
     state = 'home';
     home.inert = false;
@@ -318,20 +317,21 @@ form.addEventListener('input', () => {
   updateFinish();
 });
 finish.onclick = () => {
-  if (consent.checked && letter.value.trim()) closeLetter(true);
+  if (state === 'writing' && consent.checked && letter.value.trim()) closeLetter(true);
 };
 $('#again').onclick = () => {
   form.reset();
   resetLetter();
   done.hidden = true;
+  home.classList.remove('graduated');
+  if (!motion.matches) float.animate([{opacity:0},{opacity:1}],{duration:360});
   state = 'home';
   home.inert = false;
   for (const el of [form,$('.invitation')]) {
     el.style.visibility = '';
     if (!motion.matches) el.animate([{opacity:0},{opacity:1}],{duration:380});
   }
-  idle?.play();
-  shadowIdle?.play();
+  drift();
   $('form button').focus({preventScroll:true});
 };
 
@@ -406,3 +406,148 @@ letter.addEventListener('scroll',track);
 document.addEventListener('selectionchange',track);
 letter.addEventListener('selectionchange',track);
 document.fonts.ready.then(track);
+
+// Todas as peças de uma sequência compartilham o mesmo instante de partida.
+function timeline(duration, animations) {
+  const start = document.timeline.currentTime;
+  function move(el, frames) {
+    if (frames[0].offset > 0) frames.unshift({...frames[0],offset:0});
+    if (frames.at(-1).offset < 1) frames.push({...frames.at(-1),offset:1});
+    const animation = el.animate(frames,{duration,fill:'both'});
+    if (start !== null) animation.startTime = start;
+    animations.push(animation);
+  }
+  function fade(el,from,to,a,b) {
+    move(el,[{offset:a,opacity:from},{offset:b,opacity:to}]);
+  }
+  return {move,fade};
+}
+
+// Prévia opcional. O mesmo selo da ilustração vira o centro do relógio.
+async function playIntro() {
+  const hero = $('.capsule');
+  const clock = $('#clock');
+  const animations = [];
+  let skipped = false;
+  function finishIntro() {
+    if (skipped) return;
+    skipped = true;
+    document.removeEventListener('pointerdown',finishIntro);
+    document.removeEventListener('keydown',finishIntro);
+    animations.forEach(a => a.cancel());
+    home.style.opacity = '';
+    drift();
+  }
+  document.addEventListener('pointerdown',finishIntro);
+  document.addEventListener('keydown',finishIntro);
+  home.style.opacity = '0';
+  await Promise.race([Promise.allSettled([hero.decode(),document.fonts.ready]),new Promise(r=>setTimeout(r,1500))]);
+  if (skipped) return;
+  const box = hero.getBoundingClientRect();
+  const dial = clock.getBoundingClientRect();
+  const scale = Math.min(box.width/1446,box.height/1088);
+  const x = box.width/2 + (783-723)*scale;
+  const y = box.height/2 + (494-544)*scale;
+  const dx = dial.left+100-box.left-x;
+  const dy = dial.top+100-box.top-y;
+  const zoom = .59/scale;
+  const mask = radius => 'circle('+radius+'px at '+x+'px '+y+'px)';
+  const pose = (progress, size) => 'translate('+dx*progress+'px,'+dy*progress+'px) scale('+size+')';
+  const {move,fade} = timeline(2400,animations);
+  home.style.opacity = '';
+  hero.style.transformOrigin = x+'px '+y+'px';
+  move(hero,[
+    {offset:.38,opacity:0,transform:pose(1,zoom),clipPath:mask(104*scale)},
+    {offset:.415,opacity:1,transform:pose(1,zoom),clipPath:mask(104*scale),easing:smooth},
+    {offset:.78,opacity:1,transform:pose(0,1),clipPath:mask(box.width)}
+  ]);
+  fade($('#dial-seal'),1,0,.41,.46);
+  move(clock,[
+    {opacity:0,transform:'scale(.76)',easing:ease},
+    {offset:.18,opacity:1,transform:'scale(1)'},
+    {offset:.41,opacity:1,transform:'scale(1)',easing:smooth},
+    {offset:.55,opacity:0,transform:'scale(1.3)'}
+  ]);
+  move($('#arc'),[{offset:.04,strokeDashoffset:'578.06',easing:smooth},{offset:.43,strokeDashoffset:'0'}]);
+  move($('#hand'),[{offset:.04,transform:'rotate(0deg)',easing:smooth},{offset:.43,transform:'rotate(360deg)'}]);
+  fade(shadow,0,1,.57,.79);
+  fade($('.sky'),0,1,.39,.75);
+  [$('.logo'),$('.invitation'),form].forEach((el,i)=>move(el,[
+    {offset:.56+i*.09,opacity:0,transform:'translateY(15px)',easing:ease},
+    {offset:.81+i*.09,opacity:1,transform:'none'}
+  ]));
+  await Promise.allSettled(animations.map(a=>a.finished));
+  hero.style.transformOrigin = '';
+  finishIntro();
+}
+
+function sealLetter() {
+  const {move,fade} = timeline(motion.matches ? 160 : 2400,journey);
+  if (motion.matches) {
+    fade(editor,1,0,0,1);
+    fade(done,0,1,0,1);
+    return;
+  }
+  const scene = $('.scene').getBoundingClientRect();
+  const shift = editor.clientHeight/2 - scene.top - scene.height/2;
+  const pose = (y,angle,size) => 'translateY('+y+'px) rotate('+angle+'deg) scale('+size+')';
+  // A carta encolhe, entra pela boca do tubo e a tampa assenta com um giro curto.
+  fade($('.sheet'),1,0,0,.115);
+  move($('.paper'),[
+    {opacity:1,transform:'none',easing:smooth},
+    {offset:.19,opacity:1,transform:'scale(.71,.18) rotate(-2deg)',easing:ease},
+    {offset:.265,opacity:0,transform:'scale(.58,.12)'}
+  ]);
+  move(float,[
+    {offset:.115,opacity:0,transform:pose(shift,37,1.22),easing:ease},
+    {offset:.245,opacity:1,transform:pose(shift,37,1.1),easing:smooth},
+    {offset:.43,opacity:1,transform:pose(shift*.69,37,.87),easing:ease},
+    {offset:.545,opacity:1,transform:pose(shift*.69,37,.89),easing:smooth},
+    {offset:.69,opacity:1,transform:pose(shift*.3,7,1.02),easing:smooth},
+    {offset:.824,opacity:1,transform:'translate(-4%,7%) rotate(-1deg) scale(.84)',easing:smooth},
+    {offset:.91,opacity:1,transform:'translate(-4%,9%) rotate(1deg) scale(.835)',easing:ease},
+    {opacity:1,transform:'translate(-4%,8%) rotate(0deg) scale(.84)'}
+  ]);
+  fade($('.capsule'),0,1,.55,.59);
+  fade($('.parts'),1,0,.59,.62);
+  fade($('#shell'),1,0,.46,.5);
+  fade($('#packet'),1,0,.47,.51);
+  fade($('#tube'),0,1,.423,.47);
+  move($('#packet'),[
+    {offset:.22,transform:'translate(-89px,-6px) scale(1.06)',easing:smooth},
+    {offset:.34,transform:'translate(149px,-112px)',easing:smooth},
+    {offset:.446,transform:'none'}
+  ]);
+  move($('#shell'),[
+    {offset:.19,transform:'translate(-1230px,926px)',easing:smooth},
+    {offset:.428,transform:'none'}
+  ]);
+  move($('#lid'),[
+    {offset:.33,transform:'translate(984px,-750px) rotate(52deg)',easing:ease},
+    {offset:.464,transform:'translate(162px,-122px) rotate(10deg)',easing:smooth},
+    {offset:.53,transform:'translate(-7px,5px) rotate(-2deg)',easing:ease},
+    {offset:.565,transform:'none'}
+  ]);
+  fade($('#inside'),1,0,.48,.528);
+  move($('.gleam'),[
+    {offset:.53,opacity:0,backgroundPosition:'100% 0%'},
+    {offset:.56,opacity:1,backgroundPosition:'88% 0%'},
+    {offset:.698,opacity:1,backgroundPosition:'12% 0%'},
+    {offset:.72,opacity:0,backgroundPosition:'0% 0%'}
+  ]);
+  // Lançamento do capelo. A subida desacelera antes de ele pousar.
+  fade($('.sky'),0,1,.47,.81);
+  fade($('.logo'),0,1,.77,.92);
+  fade(shadow,0,.85,.69,.92);
+  move($('.cap'),[
+    {offset:.665,opacity:0,transform:'translate(-50%,-5%) rotate(-50deg) scale(.26)',easing:ease},
+    {offset:.754,opacity:1,transform:'translate(-18%,-32%) rotate(-23deg) scale(.98)',easing:'cubic-bezier(.32,0,.68,.2)'},
+    {offset:.882,opacity:1,transform:'translate(0,1%) rotate(2deg) scale(1)',easing:ease},
+    {offset:.94,opacity:1,transform:'translate(0,-2%) rotate(-2deg) scale(1)',easing:smooth},
+    {opacity:1,transform:'translate(0,0) rotate(0deg) scale(1)'}
+  ]);
+  [...done.children].forEach((el,i)=>move(el,[
+    {offset:.765+i*.04,opacity:0,transform:'translateY(17px)',easing:ease},
+    {offset:.92+i*.04,opacity:1,transform:'none'}
+  ]));
+}

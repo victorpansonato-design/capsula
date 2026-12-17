@@ -35,3 +35,14 @@ Escolhi a terceira composição. A cápsula tem espaço próprio sob a marca do 
 ## Critérios de ensaio
 
 Conferir larguras de 320 a 430 px, telas curtas, campos vazios, data impossível e futura, acentuação, seleção, colagem, rolagem, teclado, retorno e redução de movimento. No ensaio presencial, abrir pelo leitor de QR do iPhone e de um Android e conferir o teclado real e a duração da abertura.
+
+## Vinheta opcional de 2,4 segundos
+
+O parâmetro `?vinheta` permite comparar a entrada a cada recarga com a versão curta do link principal. A proposta usa o selo já presente na arte como mostrador de um relógio.
+
+- Até 0,45 s, o selo ganha escala e aparecem os traços das horas.
+- Até 1,03 s, a luz dourada completa uma volta.
+- Até 1,87 s, o enquadramento abre e revela a cápsula em torno do mesmo selo.
+- Até 2,4 s, a identificação e o convite ficam visíveis. Um toque ou tecla permite avançar. Com redução de movimento a página abre diretamente.
+
+No envio, a carta entra no tubo, a tampa encaixa e um reflexo percorre o vidro antes do lançamento do capelo. O capelo pousa sobre a tampa e permanece junto da cápsula. A mensagem final é “Nos vemos na colação de grau!”.

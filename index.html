@@ -65,8 +65,32 @@
             <use href="#original" clip-path="url(#lidCut)"/>
           </g>
         </svg>
+        <div class="gleam"></div>
+        <svg class="cap" viewBox="0 0 1446 1088" overflow="visible" aria-hidden="true">
+          <defs>
+            <clipPath id="cap-outline">
+              <path d="M59 78 L63 71 L372 133 Q376 134 380 139 L585 372 L581 379 L398 340 L358 426 C349 445 116 310 131 285 L185 216Z"/>
+              <path d="M512 362 L517 362 L521 399 Q526 404 526 420 Q534 496 533 544 Q522 550 507 544 Q506 491 514 419 Q512 409 518 400Z"/>
+            </clipPath>
+          </defs>
+          <g transform="translate(1090 221) rotate(10) scale(1.23) translate(-244 -354)">
+            <image href="assets/capelo.png" width="626" height="598" clip-path="url(#cap-outline)"/>
+          </g>
+        </svg>
       </div>
     </div>
+    <svg id="clock" aria-hidden="true" width="200" height="200" viewBox="0 0 200 200" fill="none">
+      <defs><clipPath id="face"><circle cx="100" cy="100" r="62"/></clipPath></defs>
+      <g id="dial-seal">
+        <image href="assets/capsula.png" x="-362" y="-192" width="853.14" height="641.92" clip-path="url(#face)"/>
+        <circle cx="100" cy="100" r="62" stroke="#e7bc6e" stroke-width="1.25"/>
+      </g>
+      <circle cx="100" cy="100" r="92" stroke="#618aba" opacity=".32"/>
+      <circle cx="100" cy="100" r="81" stroke="#356199" stroke-width="4" stroke-dasharray="1 7.482" opacity=".6"/>
+      <circle cx="100" cy="100" r="79" stroke="#123876" stroke-width="9" stroke-dasharray="1.6 39.764"/>
+      <circle id="arc" cx="100" cy="100" r="92" transform="rotate(-90 100 100)" stroke="#db9c2a" stroke-width="2" stroke-linecap="round" stroke-dasharray="578.06"/>
+      <g id="hand"><path d="M100 0 Q101 8 107 8 Q100 9 100 16 Q99 9 93 8 Q99 8 100 0" fill="#e6a22b" stroke="#fff5c2"/></g>
+    </svg>
     <section class="invitation" aria-labelledby="title">
       <h1 id="title">Cápsula do Tempo</h1>
       <p>O futuro que você sonha começa com os passos de hoje. Escreva uma mensagem para o profissional e a pessoa que deseja se tornar. Nós a guardaremos até sua formatura!</p>
@@ -122,6 +146,7 @@
   </section>
   <section id="done" aria-labelledby="sealed" hidden>
     <h2 id="sealed" tabindex="-1">Mensagem selada!</h2>
+    <p>Nos vemos na colação de grau!</p>
     <button class="primary" id="again">Voltar ao início</button>
   </section>
 </body>
