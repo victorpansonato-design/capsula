@@ -1,0 +1,37 @@
+# Cápsula do Tempo · UniAnchieta
+
+## Direção para o primeiro dia de aula
+
+Em poucos segundos entre o QR e a primeira frase, o aluno deve reconhecer a instituição, entender para quem escreve e ver a carta que está dentro do vidro. A lembrança visual é a mesma do material impresso.
+
+    Convite                 Identificação             Escolha
+    ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+    │      marca      │    │      marca      │    │      marca      │
+    │      título     │    │   RA  ·  data   │    │    cápsula ↗    │
+    │    cápsula ↗    │    │    cápsula ↗    │    │    e sombra     │
+    │     convite     │    │      título     │    │      título     │
+    │   RA  ·  data   │    │     convite     │    │     convite     │
+    │     escrever    │    │     escrever    │    │ RA / nascimento │
+    └─────────────────┘    └─────────────────┘    │     escrever    │
+                                                  └─────────────────┘
+
+Escolhi a terceira composição. A cápsula tem espaço próprio sob a marca do Grupo Anchieta no canto superior esquerdo. Título e frase ficam juntos, com leitura centralizada. Os campos em coluna deixam a data inteira visível e os controles ficam ao alcance do polegar. A sombra difusa sob a cápsula dá profundidade ao fundo azul-claro da referência. A tela inicial renderiza o PNG original inteiro. A animação usa o mesmo arquivo dividido em peças SVG durante a abertura. Evitar cartões, contagens regressivas e textos de campanha adicionais.
+
+- Fundo #EAF3FD, luz azul #CBE6FC, botão azul #104ED4, marfim #FFF8EB, tinta #102D78.
+- Playfair Display no título, Figtree nos campos e na frase, DM Sans nos botões principais, Great Vibes para a caligrafia inclinada. A seleção foi feita em tela de 390 px com o texto em português.
+- A primeira entrada tem menos de um segundo. O movimento de abrir começa no toque, solta a tampa no eixo do tubo e traz a carta até o leitor. A folha em branco ocupa a tela e os elementos entram em foco. A caneta acompanha o ponto de escrita. A seta de retorno inverte a mesma sequência no tempo. Ao voltar, preservar o rascunho na memória da página.
+- A folha apresenta a autorização desmarcada. O botão “Guardar minha mensagem” exige texto e autorização. “Não é você? Trocar RA” limpa a identificação, o rascunho e a autorização. A seta de voltar permite corrigir a identificação mantendo o texto.
+- Fechamento visual com “Mensagem selada!” e retorno ao início. Sem cadastro, gravação de dados, transmissão ou tela de colação.
+
+## Pesquisa aplicada
+
+- [WebKit](https://bugs.webkit.org/show_bug.cgi?id=195884#c4) fundamenta o foco no gesto do usuário. [VisualViewport](https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport) orienta a adaptação à área visível com o teclado aberto.
+- [textarea-caret-position](https://github.com/component/textarea-caret-position) mostra como espelhar um campo com as mesmas métricas para localizar o cursor. A caneta precisa acompanhar também correções e quebras.
+- [Web Animations](https://developer.mozilla.org/en-US/docs/Web/API/Element/animate) permite coordenar as etapas pelo tempo e inverter o movimento. O navegador pode compor transformações e opacidade sem bibliotecas extras.
+- [Fontsource](https://github.com/fontsource/fontsource) e [Google Fonts](https://github.com/google/fonts) servem de referência para tipografia local e licenças.
+- O botão azul usa uma adaptação em CSS do efeito de luz na borda do [Shimmer Button da Magic UI, de Dillion Verma](https://21st.dev/@dillionverma/components/shimmer-button).
+- Skills usadas no planejamento e na revisão visual incluem frontend-design, apple-design, animation-vocabulary e fixing-motion-performance.
+
+## Critérios de ensaio
+
+Conferir larguras de 320 a 430 px, telas curtas, campos vazios, data impossível e futura, acentuação, seleção, colagem, rolagem, teclado, retorno e redução de movimento. No ensaio presencial, abrir pelo leitor de QR do iPhone e de um Android e conferir o teclado real e a duração da abertura.

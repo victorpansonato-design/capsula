@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eaf3fd">
+  <title>Cápsula do Tempo · UniAnchieta</title>
+  <link rel="preload" href="assets/capsula.png" as="image">
+  <link rel="preload" href="assets/carta.png" as="image" fetchpriority="low">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main id="home">
+    <img class="logo" src="assets/marca.png" width="387" height="136" alt="Grupo Anchieta">
+    <div class="scene" aria-hidden="true">
+      <div class="sky"></div>
+      <svg class="ground" viewBox="0 0 1446 1088" overflow="visible" role="presentation">
+        <defs>
+          <radialGradient id="shade">
+            <stop stop-color="#0b2e60"/>
+            <stop offset=".22" stop-color="#0f386f" stop-opacity=".81"/>
+            <stop offset=".5" stop-color="#184582" stop-opacity=".35"/>
+            <stop offset=".78" stop-color="#265893" stop-opacity=".07"/>
+            <stop offset="1" stop-color="#3872aa" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g fill="url(#shade)" transform="rotate(-3 390 1105)">
+          <ellipse cx="772" cy="1105" rx="755" ry="138" opacity=".13"/>
+          <ellipse cx="567" cy="1103" rx="505" ry="84" opacity=".18"/>
+          <ellipse cx="367" cy="1104" rx="258" ry="43" opacity=".24"/>
+        </g>
+      </svg>
+      <div class="float">
+        <img class="capsule" src="assets/capsula.png" width="1446" height="1088" alt="" fetchpriority="high">
+        <svg class="parts" viewBox="0 0 1446 1088" overflow="visible" role="presentation">
+          <defs>
+            <image id="original" width="1446" height="1088" href="assets/capsula.png"/>
+            <clipPath id="lidCut"><path d="M907 149 C1011 46 1287 358 1180 480 L1460 480 V-30 H907Z"/></clipPath>
+            <clipPath id="tubeCut"><path d="M910 148 C1014 45 1290 357 1183 479 L1460 483 V1100 H0 V0 H910Z"/></clipPath>
+            <clipPath id="baseCut"><path d="M0 610 H270 C345 610 581 867 512 949 L500 1100 H0Z"/></clipPath>
+            <clipPath id="letterCut"><path d="M360 615 L640 389 Q639 313 704 349 L1041 156 L1154 391 L817 646 Q828 667 814 678 Q836 701 849 822 L817 843 L766 840 L731 817 Q760 725 787 679 L779 672 L527 851Z"/></clipPath>
+            <linearGradient id="glass" x2="0" y2="1">
+              <stop stop-color="#badfff"/><stop offset=".05" stop-color="#fff" stop-opacity=".32"/>
+              <stop offset=".12" stop-color="#fff" stop-opacity=".85"/><stop offset=".2" stop-color="#80b7ee" stop-opacity=".21"/>
+              <stop offset=".61" stop-color="#5892fb" stop-opacity=".08"/><stop offset=".87" stop-color="#d1e9ff" stop-opacity=".45"/>
+              <stop offset=".94" stop-color="#fff"/><stop offset="1" stop-color="#88a5ce" stop-opacity=".5"/>
+            </linearGradient>
+            <radialGradient id="metal">
+              <stop stop-color="#010b22"/><stop offset=".81" stop-color="#063b9f"/>
+              <stop offset=".86" stop-color="#031148"/><stop offset=".94" stop-color="#478cff"/><stop offset="1" stop-color="#00113f"/>
+            </radialGradient>
+          </defs>
+          <g id="shell">
+            <g transform="translate(730 540) rotate(-37)">
+              <path d="M-472-195 H397 A78 195 0 0 1 397 195 H-472Z" fill="url(#glass)" stroke="#c5e4ff" stroke-width="5"/>
+              <ellipse cx="397" rx="78" ry="195" fill="#8cdfff" fill-opacity=".2" stroke="url(#glass)" stroke-width="15"/>
+            </g>
+            <use href="#original" clip-path="url(#baseCut)"/>
+          </g>
+          <use id="packet" href="#original" clip-path="url(#letterCut)"/>
+          <use id="tube" href="#original" clip-path="url(#tubeCut)"/>
+          <g id="lid">
+            <ellipse id="inside" transform="translate(1055 301) rotate(-37)" rx="92" ry="211" fill="url(#metal)"/>
+            <use href="#original" clip-path="url(#lidCut)"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <section class="invitation" aria-labelledby="title">
+      <h1 id="title">Cápsula do Tempo</h1>
+      <p>O futuro que você sonha começa com os passos de hoje. Escreva uma mensagem para o profissional e a pessoa que deseja se tornar. Nós a guardaremos até sua formatura!</p>
+    </section>
+    <form id="student" autocomplete="off" novalidate>
+      <div class="fields">
+        <label class="field">
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8.5" cy="10" r="2.1"/><path d="M5 16c.9-3 6.1-3 7 0m2-6h5m-5 4h3"/></svg>
+          <input id="ra" placeholder=" " inputmode="numeric" enterkeyhint="next" autocapitalize="characters" required aria-describedby="error">
+          <span>Registro acadêmico (RA)</span>
+        </label>
+        <label class="field">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 14h.1m3.9 0h.1m3.9 0h.1M8 17h.1m3.9 0h.1"/></svg>
+          <input id="birth" placeholder="DD/MM/AAAA" inputmode="numeric" maxlength="10" enterkeyhint="go" required aria-describedby="error">
+          <span>Data de nascimento</span>
+        </label>
+      </div>
+      <p id="error" role="alert"></p>
+      <button class="primary">
+        <svg viewBox="0 0 24 24"><path d="m3 21 3-11 8-3 3 3-3 8-11 3Zm0 0 6-6m4-9 5 5 3-3-5-5-3 3Z"/><circle cx="10" cy="14" r="1.5"/></svg>
+        Escrever mensagem
+      </button>
+    </form>
+  </main>
+  <section id="editor" aria-labelledby="salutation" hidden>
+    <div class="paper" aria-hidden="true"></div>
+    <div id="mirror" class="script" aria-hidden="true"></div>
+    <div class="sheet">
+      <header>
+        <button id="back" aria-label="Voltar à identificação"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+        <span class="seal" aria-hidden="true"></span>
+      </header>
+      <h2 id="salutation">Para o meu eu do futuro,</h2>
+      <div class="writing">
+        <textarea id="letter" class="script" aria-label="Sua mensagem" autocapitalize="sentences" spellcheck="false" autocomplete="off"></textarea>
+        <div class="pen" aria-hidden="true">
+          <svg viewBox="966 645 326 166">
+            <clipPath id="nib"><path d="M968 804 Q1015 775 1024 756 L1087 733 L1087 727 L1115 714 Q1116 702 1132 704 L1250 650 Q1266 642 1281 672 Q1299 709 1275 721 L1158 769 Q1148 783 1138 775 L1107 786 L1102 779 Q1079 788 1050 808 Q1021 798 968 807Z"/></clipPath>
+            <image href="assets/carta.png" width="1312" height="1199" clip-path="url(#nib)"/>
+          </svg>
+        </div>
+      </div>
+      <footer>
+        <label class="consent">
+          <input id="consent" type="checkbox" required autocomplete="off">
+          <span>Autorizo a UniAnchieta a guardar esta mensagem e a enviá-la para mim na minha colação de grau.</span>
+        </label>
+        <button class="primary" id="finish" type="button" disabled>Guardar minha mensagem</button>
+        <button id="switch-ra" type="button">Não é você? Trocar RA</button>
+      </footer>
+    </div>
+  </section>
+  <section id="done" aria-labelledby="sealed" hidden>
+    <h2 id="sealed" tabindex="-1">Mensagem selada!</h2>
+    <button class="primary" id="again">Voltar ao início</button>
+  </section>
+</body>
+</html>
