@@ -45,4 +45,4 @@ O parâmetro `?vinheta` permite comparar a entrada a cada recarga com a versão 
 - Até 1,87 s, o enquadramento abre e revela a cápsula em torno do mesmo selo.
 - Até 2,4 s, a identificação e o convite ficam visíveis. Um toque ou tecla permite avançar. Com redução de movimento a página abre diretamente.
 
-No envio, a carta entra no tubo, a tampa encaixa e um reflexo percorre o vidro antes do lançamento do capelo. O capelo pousa sobre a tampa e permanece junto da cápsula. A mensagem final é “Nos vemos na colação de grau!”.
+No envio, a carta entra no tubo, a tampa encaixa e um reflexo percorre o vidro antes do lançamento do capelo. O capelo pousa inclinado atrás da cápsula, à direita, e o cordão balança até parar. A mensagem final é “Nos vemos na colação de grau!”.

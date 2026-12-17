@@ -380,8 +380,9 @@ footer { flex:none; color:#173363 }
 }
 .cap {
   position:absolute;
+  z-index:-1;
   opacity:0;
-  transform-origin:75% 20%;
+  transform-origin:68% 70%;
   filter:drop-shadow(-3px 6px 4px #06184738);
 }
 .graduated .cap { opacity:1 }

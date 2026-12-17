@@ -535,16 +535,22 @@ function sealLetter() {
     {offset:.698,opacity:1,backgroundPosition:'12% 0%'},
     {offset:.72,opacity:0,backgroundPosition:'0% 0%'}
   ]);
-  // Lançamento do capelo. A subida desacelera antes de ele pousar.
+  // O capelo sobe por trás do tubo. O cordão se acomoda depois da aba.
   fade($('.sky'),0,1,.47,.81);
   fade($('.logo'),0,1,.77,.92);
   fade(shadow,0,.85,.69,.92);
   move($('.cap'),[
-    {offset:.665,opacity:0,transform:'translate(-50%,-5%) rotate(-50deg) scale(.26)',easing:ease},
-    {offset:.754,opacity:1,transform:'translate(-18%,-32%) rotate(-23deg) scale(.98)',easing:'cubic-bezier(.32,0,.68,.2)'},
-    {offset:.882,opacity:1,transform:'translate(0,1%) rotate(2deg) scale(1)',easing:ease},
-    {offset:.94,opacity:1,transform:'translate(0,-2%) rotate(-2deg) scale(1)',easing:smooth},
+    {offset:.64,opacity:0,transform:'translate(-20%,-15%) rotate(-36deg) scale(.26)',easing:ease},
+    {offset:.76,opacity:1,transform:'translate(-9%,-43%) rotate(-13deg) scale(.87)',easing:'cubic-bezier(.32,0,.68,.2)'},
+    {offset:.885,opacity:1,transform:'translate(0,1%) rotate(2deg) scale(1)',easing:ease},
+    {offset:.94,opacity:1,transform:'translate(0,-1%) rotate(-1deg) scale(1)',easing:smooth},
     {opacity:1,transform:'translate(0,0) rotate(0deg) scale(1)'}
+  ]);
+  move($('#tassel'),[
+    {offset:.67,transform:'translate(515px,364px) rotate(34deg) translate(-515px,-364px)',easing:smooth},
+    {offset:.84,transform:'translate(515px,364px) rotate(7deg) translate(-515px,-364px)',easing:smooth},
+    {offset:.92,transform:'translate(515px,364px) rotate(23deg) translate(-515px,-364px)',easing:smooth},
+    {transform:'translate(515px,364px) rotate(18deg) translate(-515px,-364px)'}
   ]);
   [...done.children].forEach((el,i)=>move(el,[
     {offset:.765+i*.04,opacity:0,transform:'translateY(17px)',easing:ease},
