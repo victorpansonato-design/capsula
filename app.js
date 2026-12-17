@@ -300,8 +300,22 @@ async function closeLetter(sealing, switchStudent = false) {
 $('#back').onclick = () => closeLetter(false);
 $('#switch-ra').onclick = () => closeLetter(false, true);
 
+// 2.000 caracteres cabem em uma página A4 impressa na caligrafia da carta.
+// O aviso só aparece no fim, para não pressionar quem escreve pouco.
+const room = $('#room');
+const LIMIT = letter.maxLength;
+const nf = new Intl.NumberFormat('pt-BR');
+function updateRoom() {
+  const left = LIMIT - letter.value.length;
+  room.hidden = left > LIMIT * .15;
+  room.classList.toggle('full', left <= 0);
+  room.textContent = left <= 0 ? 'Página completa'
+    : left === 1 ? 'Resta 1 caractere'
+    : 'Restam ' + nf.format(left) + ' caracteres';
+}
 function updateFinish() {
   finish.disabled = !consent.checked || !letter.value.trim();
+  updateRoom();
 }
 function resetLetter() {
   $('#written-on').dateTime = '';

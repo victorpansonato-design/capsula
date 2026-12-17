@@ -21,6 +21,7 @@ Escolhi a terceira composição. A cápsula tem espaço próprio sob a marca do 
 - Playfair Display no título, Figtree nos campos e na frase, DM Sans nos botões principais, Great Vibes para a caligrafia inclinada. A seleção foi feita em tela de 390 px com o texto em português.
 - A primeira entrada tem menos de um segundo. O movimento de abrir começa no toque, solta a tampa no eixo do tubo e traz a carta até o leitor. O teclado de identificação recolhe antes de abrir o papel e só volta ao tocar na área de escrita. A folha datada no horário de São Paulo ocupa a tela e os elementos entram em foco. A caneta acompanha o ponto de escrita. A seta de retorno inverte a mesma sequência no tempo. Ao voltar, preservar o rascunho na memória da página.
 - A folha apresenta a autorização desmarcada. O botão “Guardar minha mensagem” exige texto e autorização. “Não é você? Trocar RA” limpa a identificação, o rascunho e a autorização. A seta de voltar permite corrigir a identificação mantendo o texto.
+- A carta aceita até 2.000 caracteres, cerca de 350 palavras, o que cabe em uma página A4 impressa. O aviso “Restam N caracteres” só aparece nos últimos 300.
 - Fechamento visual com “Mensagem selada!” e retorno ao início. Sem cadastro, gravação de dados, transmissão ou tela de colação.
 
 ## Pesquisa aplicada
