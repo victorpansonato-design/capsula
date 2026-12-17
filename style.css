@@ -28,6 +28,9 @@ button { cursor:pointer; display:flex; align-items:center; justify-content:cente
 button svg,.field svg { width:23px; height:23px; stroke:currentColor; stroke-width:1.65; fill:none; stroke-linecap:round; stroke-linejoin:round }
 button:focus-visible { outline:3px solid #91ceff; outline-offset:4px }
 #home {
+  position:relative;
+  transform:translateY(var(--lift,0px));
+  transition:transform .26s var(--ease);
   min-height:100vh;
   min-height:100svh;
   display:flex;
@@ -92,6 +95,7 @@ h1,#sealed {
   color:#263f6b;
 }
 form {
+  position:relative;
   width:100%;
   margin-top:clamp(20px,3.6svh,37px);
   display:grid;
@@ -224,7 +228,16 @@ button:active:enabled { transform:scale(.975) }
   box-shadow:inset 0 0 25px #ac6d2321,0 6px 32px #160f0955;
 }
 header { display:grid; place-items:center; position:relative; margin-bottom:12px }
-header::before { content:""; height:1px; width:68%; background:linear-gradient(90deg,transparent,#cb9747,transparent); position:absolute }
+header::before { content:""; height:1px; width:44%; background:linear-gradient(90deg,transparent,#cb9747,transparent); position:absolute }
+#written-on {
+  position:absolute;
+  right:0;
+  color:#183d80;
+  font:400 clamp(19px,5.6vw,25px)/1.35 Ink,cursive;
+  transform:rotate(-3deg);
+  white-space:nowrap;
+  -webkit-text-stroke:.2px;
+}
 .seal {
   width:65px;
   aspect-ratio:1;
@@ -237,6 +250,7 @@ header::before { content:""; height:1px; width:68%; background:linear-gradient(9
 }
 #back:active { background:#a57e401f }
 #salutation {
+  outline:none;
   text-align:center;
   font:400 clamp(29px,8.4vw,41px)/1.42 Ink,cursive;
   margin:0 -15px 8px;
@@ -336,13 +350,14 @@ footer { flex:none; color:#173363 }
 .compact #switch-ra { margin-top:0; font-size:13px }
 .compact .writing { margin-bottom:4px }
 #editor.short .seal,#editor.short header::before { display:none }
-.short header { position:absolute; width:44px; height:40px; z-index:1 }
-.short #salutation { padding-left:30px; font-size:24px }
+.short header { position:absolute; inset:4px var(--pad) auto; height:34px; z-index:1 }
+.short #written-on { font-size:clamp(16px,4.6vw,20px) }
+.short #salutation { margin-inline:30px 68px; font-size:clamp(19px,5.9vw,25px) }
 .short .writing { min-height:var(--line) }
+.short .pen { width:90px; rotate:9deg }
 .short .sheet { overflow-y:auto }
 #editor.tiny { --line:35px }
 .tiny .script { font-size:26px; padding-bottom:2px }
-.tiny .pen { width:90px }
 #done { position:absolute; width:100%; top:52%; text-align:center; padding-inline:var(--pad) }
 #done button { margin-top:30px }
 #sealed { outline:none }

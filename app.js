@@ -56,6 +56,44 @@ if (first && !motion.matches) {
 }
 drift();
 
+// No Safari, o teclado pode cobrir parte do layout sem alterar o tamanho do documento.
+// Medimos o formulário sem a translação animada para evitar oscilações durante o foco.
+let focusFrame = 0;
+let focusTimer;
+function fitStudentForm() {
+  focusFrame = 0;
+  const field = document.activeElement;
+  if (state !== 'home' || (field !== ra && field !== birth)) {
+    home.style.removeProperty('--lift');
+    return;
+  }
+  const height = viewport?.height ?? innerHeight;
+  const bottom = (viewport?.offsetTop ?? 0) + height;
+  const start = document.body.getBoundingClientRect().top + home.offsetTop + form.offsetTop;
+  const end = form.offsetHeight + 32 <= height
+    ? start + form.offsetHeight
+    : start + field.closest('.field').offsetTop + field.closest('.field').offsetHeight;
+  const dy = Math.min(0,Math.floor(bottom - end - 20));
+  home.style.setProperty('--lift',dy+'px');
+}
+function queueFormFit() {
+  if (!focusFrame) focusFrame = requestAnimationFrame(fitStudentForm);
+}
+form.addEventListener('focusin', () => {
+  clearTimeout(focusTimer);
+  queueFormFit();
+  focusTimer = setTimeout(queueFormFit,420);
+});
+form.addEventListener('focusout', () => {
+  clearTimeout(focusTimer);
+  focusTimer = setTimeout(queueFormFit,160);
+});
+new ResizeObserver(queueFormFit).observe(form);
+viewport?.addEventListener('resize',queueFormFit);
+viewport?.addEventListener('scroll',queueFormFit);
+window.addEventListener('resize',queueFormFit);
+window.addEventListener('scroll',queueFormFit,{passive:true});
+
 function clearError() {
   $('#error').textContent = '';
   form.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
@@ -116,8 +154,9 @@ window.addEventListener('resize',fitPaper);
 function buildJourney() {
   const rect = $('.scene').getBoundingClientRect();
   const paperHeight = editor.clientHeight;
-  const center = (viewport?.offsetTop ?? 0) + (viewport?.height ?? innerHeight)/2;
-  const shift = center - rect.top - rect.height/2;
+  const center = paperHeight/2;
+  const shift = center - document.body.getBoundingClientRect().top - home.offsetTop
+    - $('.scene').offsetTop - rect.height/2;
   const start = getComputedStyle(float).transform;
   idle?.pause();
   shadowIdle?.pause();
@@ -172,12 +211,11 @@ function buildJourney() {
   fade(float,1,0,.53,.64);
 
   // Uma superfície contínua, com a mesma textura da carta pronta.
-  const origin = center - paperHeight/2;
   const scale = Math.min(.38,rect.height * .3 / paperHeight);
   move($('.paper'),[
-    {offset:.515,opacity:0,transform:'translateY('+origin+'px) scale(.54,'+scale+')',easing:smooth},
-    {offset:.62,opacity:1,transform:'translateY('+(origin*.8)+'px) scale(.78,'+(scale*1.6)+')',easing:ease},
-    {offset:.77,opacity:1,transform:'translateY(0) scale(1)'}
+    {offset:.515,opacity:0,transform:'scale(.54,'+scale+')',easing:smooth},
+    {offset:.62,opacity:1,transform:'scale(.78,'+(scale*1.6)+')',easing:ease},
+    {offset:.77,opacity:1,transform:'scale(1)'}
   ]);
   // Um breve instante de papel em branco, depois os detalhes ganham foco.
   const details = [$('.sheet header'),$('#salutation'),$('.writing'),$('.sheet footer')];
@@ -193,14 +231,32 @@ function buildJourney() {
   ]);
 }
 
+function dateLetter() {
+  const stamp = $('#written-on');
+  if (stamp.dateTime) return;
+  const now = new Date();
+  const zone = {timeZone:'America/Sao_Paulo'};
+  stamp.dateTime = now.toLocaleDateString('sv-SE',zone);
+  stamp.textContent = now.toLocaleDateString('pt-BR',zone);
+}
+
 async function openLetter() {
   state = 'opening';
+  const keyboardOpen = parseFloat(home.style.getPropertyValue('--lift')) < 0
+    || (viewport && viewport.height < home.clientHeight - 120);
+  document.activeElement?.blur();
+  home.style.removeProperty('--lift');
+  dateLetter();
+  if (keyboardOpen && !motion.matches) {
+    // Deixa o formulário voltar e o teclado recolher antes de medir a cena.
+    await new Promise(resolve => setTimeout(resolve,260));
+  }
   document.body.classList.add('busy');
   editor.hidden = false;
   revealCaret = true;
   fitPaper();
-  // O gesto ainda está ativo aqui, antes de aguardar qualquer animação.
-  letter.focus({preventScroll:true});
+  // O teclado volta somente quando o aluno toca na área pautada.
+  $('#salutation').focus({preventScroll:true});
   home.inert = true;
   track();
   buildJourney();
@@ -249,6 +305,7 @@ function updateFinish() {
   finish.disabled = !consent.checked || !letter.value.trim();
 }
 function resetLetter() {
+  $('#written-on').dateTime = '';
   letter.value = '';
   mirror.textContent = '';
   consent.checked = false;
